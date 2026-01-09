@@ -1,0 +1,104 @@
+export type UUID = string;
+
+export type SourceOut = {
+  id: UUID;
+  filename: string;
+  content_type: string;
+  path: string;
+  tags: string[];
+  created_at: string;
+  notes?: string | null;
+};
+
+export type HypothesisOut = {
+  id: UUID;
+  name: string;
+  status: string;
+  mechanism: string;
+  falsifiable_prediction: string;
+  null_hypothesis: string;
+  decision_timing: string;
+  horizons_ms: number[];
+  primary_metrics: string[];
+  acceptance_criteria: Record<string, unknown>[];
+  tradability_constraints: string;
+  failure_modes: string[];
+  tags: string[];
+  source_refs: Record<string, unknown>[];
+  created_at: string;
+  created_by: string;
+  approved_at?: string | null;
+  approved_by?: string | null;
+};
+
+export type HypothesisCreate = {
+  name: string;
+  mechanism: string;
+  falsifiable_prediction: string;
+  null_hypothesis: string;
+  decision_timing?: string;
+  horizons_ms?: number[];
+  primary_metrics?: string[];
+  acceptance_criteria?: Record<string, unknown>[];
+  tradability_constraints?: string;
+  failure_modes?: string[];
+  tags?: string[];
+  source_refs?: Record<string, unknown>[];
+};
+
+export type ManifestOut = {
+  id: UUID;
+  hypothesis_id: UUID;
+  name: string;
+  manifest_json: Record<string, unknown>;
+  locked: boolean;
+  lock_reason?: string | null;
+  created_at: string;
+  created_by: string;
+  locked_at?: string | null;
+  locked_by?: string | null;
+};
+
+export type RunOut = {
+  id: UUID;
+  hypothesis_id: UUID;
+  manifest_id: UUID;
+  status: string;
+  started_at?: string | null;
+  ended_at?: string | null;
+  metrics: Record<string, unknown>;
+  warnings: string[];
+  artifacts_dir: string;
+};
+
+export type StrategyOut = {
+  id: UUID;
+  name: string;
+  run_id: UUID;
+  manifest_id: UUID;
+  hypothesis_id: UUID;
+  version: string;
+  readiness: string;
+  parameters: Record<string, unknown>;
+  monitoring_spec: Record<string, unknown>;
+  created_at: string;
+  created_by: string;
+  approved_at?: string | null;
+  approved_by?: string | null;
+};
+
+export type LiveInstanceOut = {
+  id: UUID;
+  strategy_id: UUID;
+  mode: string;
+  status: string;
+  created_at: string;
+  stopped_at?: string | null;
+  stats: Record<string, unknown>;
+};
+
+export type ProviderOut = {
+  name: string;
+  status: string;
+  capabilities: Record<string, unknown>;
+};
