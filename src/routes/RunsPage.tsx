@@ -7,11 +7,14 @@ export default function RunsPage() {
   return (
     <Card title="Runs">
       {isLoading ? "Loading..." : null}
-      <ul>
+      <ul className="mt-3 space-y-2 text-sm">
         {Array.isArray(data) &&
           data.map((r: any) => (
-            <li key={r.id}>
-              <Link to={`/runs/${r.id}`}>{r.id}</Link> <span style={{ color: "#666" }}>({r.status})</span>
+            <li key={r.id} className="rounded-lg border px-3 py-2">
+              <Link to={`/runs/${r.id}`} className="font-medium text-primary">
+                {r.id}
+              </Link>
+              <span className="ml-2 text-xs text-muted-foreground">({r.status})</span>
             </li>
           ))}
       </ul>

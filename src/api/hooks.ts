@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { HypothesisCreate } from "../types/dto";
+import type { HypothesisCreate, SourceCreate, ChatSessionCreate, ChatMessageCreate } from "../types/dto";
 
 export function useProviders() {
   return useQuery({ queryKey: ["providers"], queryFn: api.providers });
@@ -12,6 +12,22 @@ export function useSources() {
 
 export function useSource(id: string) {
   return useQuery({ queryKey: ["source", id], queryFn: () => api.source(id), enabled: !!id });
+}
+
+export function useCreateSource() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: SourceCreate) => api.createSource(body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sources"] }),
+  });
+}
+
+export function useUploadSource() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (file: File) => api.uploadSource(file),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["sources"] }),
+  });
 }
 
 export function useHypotheses() {
@@ -109,5 +125,33 @@ export function useStartLive() {
   return useMutation({
     mutationFn: (body: any) => api.startLive(body),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["live"] }),
+  });
+}
+
+export function useChatSessions() {
+  return useQuery({ queryKey: ["chat-sessions"], queryFn: api.chatSessions });
+}
+
+export function useChatSession(id: string) {
+  return useQuery({ queryKey: ["chat-session", id], queryFn: () => api.chatSession(id), enabled: !!id });
+}
+
+export function useCreateChatSession() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: ChatSessionCreate) => api.createChatSession(body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["chat-sessions"] }),
+  });
+}
+
+export function useChatMessages(sessionId: string) {
+  return useQuery({ queryKey: ["chat-messages", sessionId], queryFn: () => api.chatMessages(sessionId), enabled: !!sessionId });
+}
+
+export function useCreateChatMessage(sessionId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: ChatMessageCreate) => api.createChatMessage(sessionId, body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["chat-messages", sessionId] }),
   });
 }

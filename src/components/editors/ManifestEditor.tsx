@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import Card from "../common/Card";
+import { Button } from "../ui/button";
+import { Textarea } from "../ui/textarea";
 
 export default function ManifestEditor({
   initial,
@@ -38,11 +40,9 @@ export default function ManifestEditor({
 
   return (
     <Card title="Manifest JSON (MVP editor)">
-      <textarea value={text} onChange={(e) => setText(e.target.value)} style={{ width: "100%", height: 360, fontFamily: "monospace" }} />
-      {err ? <div style={{ color: "crimson", marginTop: 8 }}>{err}</div> : null}
-      <button onClick={save} style={{ padding: "10px 12px", marginTop: 10 }}>
-        Save
-      </button>
+      <Textarea value={text} onChange={(e) => setText(e.target.value)} className="min-h-[360px] font-mono text-xs" />
+      {err ? <div className="mt-2 text-sm text-destructive">{err}</div> : null}
+      <Button onClick={save} className="mt-3">Save</Button>
     </Card>
   );
 }

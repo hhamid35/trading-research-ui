@@ -4,13 +4,13 @@ import TopBar from "./TopBar";
 
 export default function AppShell() {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", height: "100vh" }}>
+    <div className="grid h-screen grid-cols-[240px_1fr] bg-gradient-to-br from-amber-50 via-stone-50 to-emerald-50">
       <LeftNav />
-      <div style={{ display: "grid", gridTemplateRows: "56px 1fr", height: "100%" }}>
+      <div className="grid h-full grid-rows-[56px_1fr]">
         <TopBar />
-        <div style={{ padding: 16, overflow: "auto" }}>
+        <main className="overflow-auto p-6">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   );

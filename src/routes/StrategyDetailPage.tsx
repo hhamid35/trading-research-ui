@@ -1,60 +1,33 @@
-import { useParams, Link } from "react-router-dom";
-import { useStrategy, useStartLive } from "../api/hooks";
+import { useParams } from "react-router-dom";
+import { useStrategy } from "../api/hooks";
 import Card from "../components/common/Card";
+import { Button } from "../components/ui/button";
 
 export default function StrategyDetailPage() {
   const { strategyId } = useParams();
   const { data, isLoading } = useStrategy(strategyId ?? "");
-  const startLive = useStartLive();
+
   const s: any = data;
 
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div className="grid gap-6">
       <Card title="Strategy detail">
         {isLoading ? "Loading..." : null}
         {s ? (
-          <div style={{ display: "grid", gap: 8 }}>
+          <div className="grid gap-3 text-sm">
             <div><b>Name:</b> {s.name}</div>
             <div><b>Readiness:</b> {s.readiness}</div>
             <div><b>Version:</b> {s.version}</div>
-
-            <div style={{ display: "flex", gap: 8 }}>
-              <button
-                onClick={async () => {
-                  const inst: any = await startLive.mutateAsync({ strategy_id: s.id, mode: "SHADOW" });
-                  window.location.href = `/live/${inst.id}`;
-                }}
-                style={{ padding: "8px 10px" }}
-                disabled={s.readiness !== "APPROVED_FOR_SHADOW" && s.readiness !== "APPROVED_FOR_PAPER" && s.readiness !== "APPROVED_FOR_LIVE"}
-              >
-                Start Shadow
-              </button>
-
-              <button
-                onClick={async () => {
-                  const inst: any = await startLive.mutateAsync({ strategy_id: s.id, mode: "PAPER" });
-                  window.location.href = `/live/${inst.id}`;
-                }}
-                style={{ padding: "8px 10px" }}
-                disabled={s.readiness !== "APPROVED_FOR_PAPER" && s.readiness !== "APPROVED_FOR_LIVE"}
-              >
-                Start Paper
-              </button>
+            <div><b>Package path:</b> {s.package_path}</div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" disabled>Approve shadow</Button>
+              <Button variant="secondary" disabled>Approve paper</Button>
+              <Button variant="secondary" disabled>Approve live</Button>
             </div>
-
-            <div style={{ fontSize: 12, color: "#666" }}>
-              Approvals are enforced server-side. In this MVP, approve via API endpoints:
-              POST /api/strategies/&lt;id&gt;/approve_shadow or /approve_paper
-            </div>
+            <div className="text-xs text-muted-foreground">Approval gates enforced server-side.</div>
           </div>
         ) : null}
       </Card>
-
-      {s ? (
-        <Card title="Related run">
-          <Link to={`/runs/${s.run_id}`}>Open run</Link>
-        </Card>
-      ) : null}
     </div>
   );
 }

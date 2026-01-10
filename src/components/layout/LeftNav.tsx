@@ -1,29 +1,37 @@
 import { NavLink } from "react-router-dom";
-
-const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-  display: "block",
-  padding: "10px 12px",
-  textDecoration: "none",
-  color: isActive ? "white" : "#111",
-  background: isActive ? "#111" : "transparent",
-  borderRadius: 8,
-  marginBottom: 6,
-});
+import { cn } from "../../lib/utils";
 
 export default function LeftNav() {
   return (
-    <div style={{ padding: 12, borderRight: "1px solid #e5e5e5" }}>
-      <div style={{ fontWeight: 700, margin: "8px 8px 16px 8px" }}>Research Platform</div>
-      <nav>
-        <NavLink to="/chat" style={linkStyle}>Chat</NavLink>
-        <NavLink to="/sources" style={linkStyle}>Sources</NavLink>
-        <NavLink to="/hypotheses" style={linkStyle}>Hypotheses</NavLink>
-        <NavLink to="/experiments" style={linkStyle}>Experiments</NavLink>
-        <NavLink to="/runs" style={linkStyle}>Runs</NavLink>
-        <NavLink to="/strategies" style={linkStyle}>Strategies</NavLink>
-        <NavLink to="/live" style={linkStyle}>Live</NavLink>
-        <NavLink to="/settings" style={linkStyle}>Settings</NavLink>
+    <aside className="flex h-full flex-col border-r bg-card/80 p-4 backdrop-blur">
+      <div className="mb-6 mt-2 px-2 text-lg font-semibold tracking-tight">Research Platform</div>
+      <nav className="flex flex-col gap-1 text-sm">
+        {[
+          ["Chat", "/chat"],
+          ["Sources", "/sources"],
+          ["Hypotheses", "/hypotheses"],
+          ["Experiments", "/experiments"],
+          ["Runs", "/runs"],
+          ["Strategies", "/strategies"],
+          ["Live", "/live"],
+          ["Settings", "/settings"],
+        ].map(([label, to]) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              cn(
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
       </nav>
-    </div>
+    </aside>
   );
 }

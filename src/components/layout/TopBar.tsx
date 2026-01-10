@@ -5,9 +5,9 @@ export default function TopBar() {
   const ready = Array.isArray(data) ? data.filter((p: any) => p.status === "READY").length : 0;
 
   return (
-    <div style={{ borderBottom: "1px solid #e5e5e5", display: "flex", alignItems: "center", padding: "0 16px", justifyContent: "space-between" }}>
-      <div style={{ fontWeight: 600 }}>Local-first</div>
-      <div style={{ fontSize: 12, color: "#444" }}>Providers ready: {ready}</div>
-    </div>
+    <header className="flex h-14 items-center justify-between border-b bg-background/80 px-6 backdrop-blur">
+      <div className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Local-first</div>
+      <div className="text-xs text-muted-foreground">Providers ready: {ready}</div>
+    </header>
   );
 }

@@ -1,27 +1,33 @@
 import { useParams } from "react-router-dom";
+import Card from "../components/common/Card";
 import { api } from "../api/client";
 import { useLiveList } from "../api/hooks";
-import Card from "../components/common/Card";
-import WsLogStream from "../components/common/WsLogStream";
+import { Button } from "../components/ui/button";
 
 export default function LiveInstancePage() {
   const { instanceId } = useParams();
-  const { data } = useLiveList();
-  const inst = Array.isArray(data) ? data.find((x: any) => x.id === instanceId) : null;
+  const { data, isLoading } = useLiveList();
+
+  const inst: any = Array.isArray(data) ? data.find((i: any) => i.id === instanceId) : null;
 
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div className="grid gap-6">
       <Card title="Live instance">
-        <div><b>ID:</b> {instanceId}</div>
-        <div><b>Mode:</b> {inst?.mode ?? "-"}</div>
-        <div><b>Status:</b> {inst?.status ?? "-"}</div>
-        <div><b>Stats:</b><pre style={{ background: "#fafafa", padding: 8, borderRadius: 8 }}>{JSON.stringify(inst?.stats ?? {}, null, 2)}</pre></div>
-        <button onClick={() => instanceId && api.stopLive(instanceId)} style={{ padding: "8px 10px" }}>
-          Stop
-        </button>
+        {isLoading ? "Loading..." : null}
+        {inst ? (
+          <div className="grid gap-3 text-sm">
+            <div><b>Mode:</b> {inst.mode}</div>
+            <div><b>Status:</b> {inst.status}</div>
+            <div>
+              <b>Stats:</b>
+              <pre className="mt-2 rounded-lg border bg-muted/40 p-3 text-xs">{JSON.stringify(inst?.stats ?? {}, null, 2)}</pre>
+            </div>
+            <Button variant="destructive" onClick={() => instanceId && api.stopLive(instanceId)}>
+              Stop
+            </Button>
+          </div>
+        ) : null}
       </Card>
-
-      {instanceId ? <WsLogStream path={`/api/live/ws/live/${instanceId}`} title="Live status (WebSocket)" /> : null}
     </div>
   );
 }

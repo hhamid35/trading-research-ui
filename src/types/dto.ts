@@ -2,12 +2,31 @@ export type UUID = string;
 
 export type SourceOut = {
   id: UUID;
+  kind: string;
+  title: string;
   filename: string;
+  uri: string;
   content_type: string;
-  path: string;
+  checksum_sha256: string;
+  bytes: number;
+  storage_path: string;
   tags: string[];
+  metadata: Record<string, unknown>;
   created_at: string;
+  created_by: string;
   notes?: string | null;
+};
+
+export type SourceCreate = {
+  kind?: string;
+  title?: string;
+  filename?: string;
+  uri?: string;
+  content?: string | null;
+  content_type?: string;
+  notes?: string | null;
+  tags?: string[];
+  metadata?: Record<string, unknown>;
 };
 
 export type HypothesisOut = {
@@ -24,7 +43,6 @@ export type HypothesisOut = {
   tradability_constraints: string;
   failure_modes: string[];
   tags: string[];
-  source_refs: Record<string, unknown>[];
   created_at: string;
   created_by: string;
   approved_at?: string | null;
@@ -35,7 +53,7 @@ export type HypothesisCreate = {
   name: string;
   mechanism: string;
   falsifiable_prediction: string;
-  null_hypothesis: string;
+  null_hypothesis?: string;
   decision_timing?: string;
   horizons_ms?: number[];
   primary_metrics?: string[];
@@ -43,7 +61,6 @@ export type HypothesisCreate = {
   tradability_constraints?: string;
   failure_modes?: string[];
   tags?: string[];
-  source_refs?: Record<string, unknown>[];
 };
 
 export type ManifestOut = {
@@ -66,7 +83,7 @@ export type RunOut = {
   status: string;
   started_at?: string | null;
   ended_at?: string | null;
-  metrics: Record<string, unknown>;
+  summary_metrics: Record<string, unknown>;
   warnings: string[];
   artifacts_dir: string;
 };
@@ -81,6 +98,7 @@ export type StrategyOut = {
   readiness: string;
   parameters: Record<string, unknown>;
   monitoring_spec: Record<string, unknown>;
+  package_path: string;
   created_at: string;
   created_by: string;
   approved_at?: string | null;
@@ -101,4 +119,41 @@ export type ProviderOut = {
   name: string;
   status: string;
   capabilities: Record<string, unknown>;
+};
+
+export type ChatSessionOut = {
+  id: UUID;
+  title: string;
+  status: string;
+  summary: string;
+  tags: string[];
+  metadata: Record<string, unknown>;
+  created_at: string;
+  created_by: string;
+  updated_at?: string | null;
+  last_message_at?: string | null;
+};
+
+export type ChatSessionCreate = {
+  title?: string;
+  summary?: string;
+  tags?: string[];
+  metadata?: Record<string, unknown>;
+  created_by?: string;
+};
+
+export type ChatMessageOut = {
+  id: UUID;
+  session_id: UUID;
+  role: string;
+  content: string;
+  attachments: Record<string, unknown>[];
+  model: string;
+  created_at: string;
+};
+
+export type ChatMessageCreate = {
+  content: string;
+  attachments?: Record<string, unknown>[];
+  role?: string;
 };

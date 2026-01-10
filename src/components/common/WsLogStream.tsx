@@ -12,7 +12,7 @@ export default function WsLogStream({ path, title }: { path: string; title: stri
     wsRef.current = ws;
 
     ws.onopen = () => {
-      ws.send("hi"); // keepalive ping
+      ws.send("hi");
     };
     ws.onmessage = (ev) => {
       try {
@@ -31,11 +31,11 @@ export default function WsLogStream({ path, title }: { path: string; title: stri
 
   return (
     <Card title={title}>
-      <div style={{ fontFamily: "monospace", fontSize: 12, maxHeight: 260, overflow: "auto", background: "#fafafa", padding: 8, borderRadius: 8 }}>
+      <div className="max-h-64 overflow-auto rounded-lg border bg-muted/40 p-3 font-mono text-xs">
         {lines.map((l, idx) => (
-          <div key={idx}>
-            <span style={{ color: "#666" }}>{l.ts ?? ""}</span>{" "}
-            <span style={{ color: l.level === "ERROR" ? "crimson" : "#111" }}>{l.msg ?? ""}</span>
+          <div key={idx} className="flex gap-2">
+            <span className="text-muted-foreground">{l.ts ?? ""}</span>
+            <span className={l.level === "ERROR" ? "text-destructive" : "text-foreground"}>{l.msg ?? ""}</span>
           </div>
         ))}
       </div>

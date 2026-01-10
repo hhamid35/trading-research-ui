@@ -7,11 +7,14 @@ export default function StrategiesPage() {
   return (
     <Card title="Strategies">
       {isLoading ? "Loading..." : null}
-      <ul>
+      <ul className="mt-3 space-y-2 text-sm">
         {Array.isArray(data) &&
           data.map((s: any) => (
-            <li key={s.id}>
-              <Link to={`/strategies/${s.id}`}>{s.name}</Link> <span style={{ color: "#666" }}>({s.readiness})</span>
+            <li key={s.id} className="rounded-lg border px-3 py-2">
+              <Link to={`/strategies/${s.id}`} className="font-medium text-primary">
+                {s.name}
+              </Link>
+              <span className="ml-2 text-xs text-muted-foreground">({s.readiness})</span>
             </li>
           ))}
       </ul>

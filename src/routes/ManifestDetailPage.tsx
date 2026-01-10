@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useCreateRun, useLockManifest, useManifest } from "../api/hooks";
 import Card from "../components/common/Card";
-import ManifestEditor from "../components/editors/ManifestEditor";
+import { Button } from "../components/ui/button";
 import { useUIStore } from "../store/ui";
 
 export default function ManifestDetailPage() {
@@ -14,35 +14,36 @@ export default function ManifestDetailPage() {
   const m: any = data;
 
   return (
-    <div style={{ display: "grid", gap: 12 }}>
+    <div className="grid gap-6">
       <Card title="Manifest detail">
         {isLoading ? "Loading..." : null}
         {m ? (
-          <div style={{ display: "grid", gap: 8 }}>
+          <div className="grid gap-3 text-sm">
             <div><b>Name:</b> {m.name}</div>
             <div><b>Locked:</b> {String(m.locked)}</div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={() => pinManifest(m.id)} style={{ padding: "8px 10px" }}>Pin</button>
-              <button onClick={() => lock.mutate({ locked_by: "local-user", reason: "preregistered" })} disabled={m.locked} style={{ padding: "8px 10px" }}>
+            <div>
+              <b>Manifest JSON:</b>
+              <pre className="mt-2 rounded-lg border bg-muted/40 p-3 text-xs">{JSON.stringify(m.manifest_json, null, 2)}</pre>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={() => pinManifest(m.id)}>Pin</Button>
+              <Button
+                onClick={() => lock.mutate({ locked_by: "local-user", reason: "preregistered" })}
+                disabled={m.locked}
+              >
                 Lock (Gate 2)
-              </button>
-              <button onClick={() => createRun.mutate({ manifest_id: m.id })} disabled={!m.locked} style={{ padding: "8px 10px" }}>
+              </Button>
+              <Button
+                onClick={() => createRun.mutate({ manifest_id: m.id })}
+                disabled={!m.locked}
+              >
                 Run
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}
       </Card>
-
-      {m ? (
-        <ManifestEditor
-          initial={m.manifest_json}
-          onSave={(json) => {
-            alert("Saved locally in UI only. Add backend PUT /api/manifests/{id} next.");
-            console.log(json);
-          }}
-        />
-      ) : null}
     </div>
   );
 }

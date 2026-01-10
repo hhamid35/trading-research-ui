@@ -8,15 +8,18 @@ export default function HypothesesPage() {
   const create = useCreateHypothesis();
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 420px", gap: 12 }}>
+    <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
       <Card title="Hypotheses">
         {isLoading ? "Loading..." : null}
-        {error ? <div style={{ color: "crimson" }}>{String(error)}</div> : null}
-        <ul>
+        {error ? <div className="text-sm text-destructive">{String(error)}</div> : null}
+        <ul className="mt-3 space-y-2">
           {Array.isArray(data) &&
             data.map((h: any) => (
-              <li key={h.id}>
-                <Link to={`/hypotheses/${h.id}`}>{h.name}</Link> <span style={{ color: "#666" }}>({h.status})</span>
+              <li key={h.id} className="rounded-lg border px-3 py-2 text-sm">
+                <Link to={`/hypotheses/${h.id}`} className="font-medium text-primary">
+                  {h.name}
+                </Link>
+                <span className="ml-2 text-xs text-muted-foreground">({h.status})</span>
               </li>
             ))}
         </ul>
