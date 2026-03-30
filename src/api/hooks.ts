@@ -1,6 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { HypothesisCreate, SourceCreate, ChatSessionCreate, ChatMessageCreate } from "../types/dto";
+import type { HypothesisCreate, SourceCreate, ChatSessionCreate, ChatMessageCreate, DashboardStats } from "../types/dto";
+
+export function useDashboardStats() {
+  return useQuery<DashboardStats>({ queryKey: ["dashboard-stats"], queryFn: api.dashboardStats, refetchInterval: 5000 });
+}
 
 export function useProviders() {
   return useQuery({ queryKey: ["providers"], queryFn: api.providers });

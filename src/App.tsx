@@ -1,6 +1,9 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import AppShell from "./components/layout/AppShell";
+import AuthGuard from "./components/layout/AuthGuard";
 
+import LoginPage from "./routes/LoginPage";
+import DashboardPage from "./routes/DashboardPage";
 import ChatPage from "./routes/ChatPage";
 import SourcesPage from "./routes/SourcesPage";
 import SourceDetailPage from "./routes/SourceDetailPage";
@@ -19,8 +22,15 @@ import SettingsPage from "./routes/SettingsPage";
 export default function App() {
   return (
     <Routes>
-      <Route element={<AppShell />}>
-        <Route path="/" element={<Navigate to="/chat" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        element={
+          <AuthGuard>
+            <AppShell />
+          </AuthGuard>
+        }
+      >
+        <Route path="/" element={<DashboardPage />} />
         <Route path="/chat" element={<ChatPage />} />
 
         <Route path="/sources" element={<SourcesPage />} />

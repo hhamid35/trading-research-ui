@@ -7,6 +7,7 @@ export default function LeftNav() {
       <div className="mb-6 mt-2 px-2 text-lg font-semibold tracking-tight">Research Platform</div>
       <nav className="flex flex-col gap-1 text-sm">
         {[
+          ["Dashboard", "/"],
           ["Chat", "/chat"],
           ["Sources", "/sources"],
           ["Hypotheses", "/hypotheses"],

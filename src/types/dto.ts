@@ -157,3 +157,13 @@ export type ChatMessageCreate = {
   attachments?: Record<string, unknown>[];
   role?: string;
 };
+
+export type DashboardStats = {
+  sources_count: number;
+  hypotheses_count: number;
+  manifests_count: number;
+  runs_count: number;
+  strategies_count: number;
+  live_instances_count: number;
+  recent_runs: RunOut[];
+};
